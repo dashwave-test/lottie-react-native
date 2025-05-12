@@ -11,6 +11,12 @@ const remoteSource = {
   uri: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/master/example/animations/Watermelon.json",
 };
 
+// Example of animation with PNG sequence
+const remoteSourceWithImages = {
+  uri: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/master/example/animations/Watermelon.json",
+  imageAssetsFolder: "animations/images",
+};
+
 const dotLottie = require("./animations/animation_lkekfrcl.lottie");
 
 const localSource = require("./animations/LottieLogo1.json");
@@ -80,6 +86,14 @@ const App = () => {
           style={styles.button}
         >
           <Text style={styles.text}>{"Remote animation"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            setSource(remoteSourceWithImages);
+          }}
+          style={styles.button}
+        >
+          <Text style={styles.text}>{"Animation with PNG sequence"}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {

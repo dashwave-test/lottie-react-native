@@ -1,7 +1,7 @@
 import React from 'react';
 import { NativeSyntheticEvent, ViewProps, processColor } from 'react-native';
 
-import { parsePossibleSources } from './utils';
+import { parsePossibleSources, formatImageAssetsFolder } from './utils';
 
 import type { LottieViewProps } from '../types';
 
@@ -23,8 +23,6 @@ const defaultProps: Props = {
   useNativeLooping: false,
   resizeMode: 'contain',
   colorFilters: [],
-  textFiltersAndroid: [],
-  textFiltersIOS: [],
 };
 
 export class LottieView extends React.PureComponent<Props, {}> {
@@ -104,6 +102,7 @@ export class LottieView extends React.PureComponent<Props, {}> {
       textFiltersAndroid,
       textFiltersIOS,
       resizeMode,
+      imageAssetsFolder,
       ...rest
     } = this.props;
 
@@ -126,6 +125,11 @@ export class LottieView extends React.PureComponent<Props, {}> {
       color: processColor(colorFilter.color),
     }));
 
+    // Format the imageAssetsFolder path for the platform
+    const formattedImageAssetsFolder = formatImageAssetsFolder(
+      imageAssetsFolder || sources.imageAssetsFolder
+    );
+
     return (
       <NativeLottieAnimationView
         ref={this.captureRef}
@@ -140,6 +144,7 @@ export class LottieView extends React.PureComponent<Props, {}> {
         onAnimationLoaded={this.onAnimationLoaded}
         autoPlay={autoPlay}
         resizeMode={resizeMode}
+        imageAssetsFolder={formattedImageAssetsFolder}
         {...sources}
       />
     );
