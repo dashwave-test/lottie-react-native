@@ -22,6 +22,7 @@ const defaultProps: Props = {
   cacheComposition: true,
   useNativeLooping: false,
   resizeMode: 'contain',
+  renderMode: 'SOFTWARE', // Default to SOFTWARE rendering mode for better text rendering
   colorFilters: [],
   textFiltersAndroid: [],
   textFiltersIOS: [],
