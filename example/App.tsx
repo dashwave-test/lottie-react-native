@@ -19,17 +19,19 @@ const App = () => {
   const ref = React.useRef<LottieView>(null);
   const [source, setSource] = React.useState(localSource);
   const [isLoop, setLoop] = React.useState(false);
+  const [renderMode, setRenderMode] = React.useState<"SOFTWARE" | "HARDWARE" | "AUTOMATIC">("SOFTWARE");
 
   return (
     <View style={styles.container}>
       <LottieView
         ref={ref}
-        key={source + isLoop}
+        key={source + isLoop + renderMode}
         source={source}
         autoPlay={false}
         loop={isLoop}
         style={styles.lottie}
         resizeMode={"contain"}
+        renderMode={renderMode}
         colorFilters={colorFilter}
         enableMergePathsAndroidForKitKatAndAbove
         enableSafeModeAndroid
@@ -96,6 +98,18 @@ const App = () => {
           style={styles.button}
         >
           <Text style={styles.text}>{isLoop ? "Loop on" : "Loop off"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            setRenderMode(mode => {
+              if (mode === "SOFTWARE") return "HARDWARE";
+              if (mode === "HARDWARE") return "AUTOMATIC";
+              return "SOFTWARE";
+            });
+          }}
+          style={styles.button}
+        >
+          <Text style={styles.text}>{`Render Mode: ${renderMode}`}</Text>
         </TouchableOpacity>
       </View>
     </View>
