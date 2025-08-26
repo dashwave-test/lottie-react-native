@@ -23,6 +23,7 @@ class ContainerView: RCTView {
     private var colorFilters: [NSDictionary] = []
     private var textFilters: [NSDictionary] = []
     private var renderMode: RenderingEngineOption = .automatic
+    @objc var cacheComposition: Bool = true
     @objc weak var delegate: LottieContainerViewDelegate?
     var animationView: LottieAnimationView?
     @objc var onAnimationFinish: RCTBubblingEventBlock?
@@ -353,35 +354,22 @@ class ContainerView: RCTView {
     }
 
     private func fetchRemoteAnimation(from url: URL) {
-        URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
+        let cache: AnimationCacheProvider? = self.cacheComposition ? LRUAnimationCache.shared : nil
+
+        LottieAnimation.loadedFrom(url: url, closure: { [weak self] animation in
             guard let self = self else { return }
 
-            if let error = error {
-                self.failureCallback("Unable to fetch the Lottie animation from the URL: \(error.localizedDescription)")
-                return
-            }
-
-            guard let data = data else {
-                self.failureCallback("No data received for the Lottie animation from the URL.")
-                return
-            }
-
-            do {
-                let animation = try JSONDecoder().decode(LottieAnimation.self, from: data)
-
-                DispatchQueue.main.async { [weak self] in
-                    guard let self = self else { return }
-
+            if let animation = animation {
+                DispatchQueue.main.async {
                     let nextAnimationView = LottieAnimationView(
                         animation: animation,
                         configuration: self.lottieConfiguration
                     )
-
                     self.replaceAnimationView(next: nextAnimationView)
                 }
-            } catch {
-                self.failureCallback("Unable to decode the Lottie animation object from the fetched URL source: \(error.localizedDescription)")
+            } else {
+                self.failureCallback("Unable to load animation from URL")
             }
-        }.resume()
+        }, animationCache: cache)
     }
 }
