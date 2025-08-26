@@ -128,7 +128,8 @@ class ContainerView: RCTView {
 
     var lottieConfiguration: LottieConfiguration {
         return LottieConfiguration(
-            renderingEngine: renderMode
+            renderingEngine: renderMode,
+            cacheComposition: true
         )
     }
 
