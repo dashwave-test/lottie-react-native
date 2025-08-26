@@ -235,6 +235,7 @@ class ContainerView: RCTView {
 
         let nextAnimationView = LottieAnimationView(
             name: sourceName,
+            bundle: Bundle.main,
             configuration: lottieConfiguration
         )
 
