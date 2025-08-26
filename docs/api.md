@@ -61,7 +61,7 @@ You will then need to refer that folder, via its relative path, in the `imageAss
 
 ### iOS
 
-You need to open XCode, right click on the Resources folder (on the left column), "Add file to [Project]" and select the images required.
+Image assets are automatically loaded from the main bundle. You don't need to add the images to your Xcode project manually.
 
 #### Renaming assets
 

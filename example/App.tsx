@@ -15,6 +15,8 @@ const dotLottie = require("./animations/animation_lkekfrcl.lottie");
 
 const localSource = require("./animations/LottieLogo1.json");
 
+const imageAnimation = require("./animations/ImageAnimation/data.json");
+
 const App = () => {
   const ref = React.useRef<LottieView>(null);
   const [source, setSource] = React.useState(localSource);
@@ -96,6 +98,14 @@ const App = () => {
           style={styles.button}
         >
           <Text style={styles.text}>{isLoop ? "Loop on" : "Loop off"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            setSource(imageAnimation);
+          }}
+          style={styles.button}
+        >
+          <Text style={styles.text}>{"Image Animation"}</Text>
         </TouchableOpacity>
       </View>
     </View>
